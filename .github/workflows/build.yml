@@ -9,7 +9,7 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
-      - run: unzip -q *.zip -d work
+      - run: unzip -q "$(ls *.zip | sort -V | tail -n 1)" -d work
       - run: chmod +x gradlew && ./gradlew build
         working-directory: work
       - uses: actions/upload-artifact@v7
